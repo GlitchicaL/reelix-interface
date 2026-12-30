@@ -35,7 +35,7 @@ function LinkItem({ text, href, isActive }: LinkItemProps) {
           animate={{ scale: 1 }}
           whileTap={{ scale: 0.95 }}
         >
-          <Link href={href} className="block text-red-500 py-2 font-carter font-light text-lg tracking-tight">
+          <Link href={href} className="block text-red-500 py-2 font-manrope font-light text-md">
             {text}
           </Link>
 
@@ -49,7 +49,7 @@ function LinkItem({ text, href, isActive }: LinkItemProps) {
           onHoverEnd={() => { setIsHover(false) }}
           whileTap={{ scale: 0.95 }}
         >
-          <Link href={href} className="block py-2 font-carter font-light text-lg tracking-tight">
+          <Link href={href} className="block py-2 font-manrope font-light text-md">
             {text}
           </Link>
 

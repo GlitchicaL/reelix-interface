@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import { useCookie, useFetch } from "@/hooks";
@@ -47,7 +48,7 @@ export default function Page() {
         </section>
         <section className="flex flex-col gap-[32px] py-6">
           <h1 className="text-4xl font-kumbh font-bold">{video && video.title}</h1>
-          <p className="max-w-[75ch] font-kumbh">
+          <p className="max-w-[75ch] text-md font-manrope">
             Lorem ipsum dolor sit amet consectetur adipisicing elit.
             Laborum, vero possimus quia fugit natus aliquid atque error
             mollitia, neque quibusdam deserunt eos. Dicta nam, maxime
@@ -55,12 +56,12 @@ export default function Page() {
           </p>
           <div>
             <div className="flex items-center py-1">
-              <p className="text-lg opacity-60 w-20 font-kumbh">Studio</p>
-              <p className="text-lg font-kumbh">{video && video.studio}</p>
+              <p className="text-md opacity-60 w-20 font-kumbh font-bold">Studio</p>
+              <p className="text-md font-manrope">{video && video.studio}</p>
             </div>
             <div className="flex items-center py-1">
-              <p className="text-lg opacity-60 w-20 font-kumbh">Tags</p>
-              <p className="text-lg font-kumbh">
+              <p className="text-md opacity-60 w-20 font-kumbh font-bold">Tags</p>
+              <p className="text-md font-manrope">
                 {video && video.tags.map((tag: string, index: number) => `${tag}${index !== video.tags.length - 1 ? "," : ""} `)}
               </p>
             </div>
@@ -73,13 +74,17 @@ export default function Page() {
 
             <div className="flex gap-6 flex-nowrap w-full overflow-x-auto overflow-y-hidden">
               {video.actors.map((actor: Actor) => (
-                <Picture
-                  key={actor.slug}
-                  src={buildActorUrl(BASE_SERVER_URL, CDN_PORT, video.vaultSlug, actor.slug)}
-                  alt={actor.name}
-                  caption={actor.name}
-                  style={"max-w-[300px] max-h-[400px]"}
-                />
+                <div key={actor.slug} className="flex-none w-[200px] h-full">
+                  <Link href={`/actor/${actor.id}`}>
+                    <Picture
+                      src={buildActorUrl(BASE_SERVER_URL, CDN_PORT, video.vaultSlug, actor.slug)}
+                      alt={actor.name}
+                      caption={actor.name}
+                      allowPopup={false}
+                      style="h-64"
+                    />
+                  </Link>
+                </div>
               ))}
             </div>
           </section>

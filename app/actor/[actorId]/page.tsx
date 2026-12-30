@@ -29,22 +29,22 @@ export default function Page() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         <div className="col-span-1">
           {BASE_SERVER_URL && actor && actor.collections.length > 0 && (
-          <Picture
+            <Picture
               key={actor.slug}
               src={buildActorUrl(BASE_SERVER_URL, CDN_PORT, actor.collections[0].vaultSlug, actor.slug)}
               alt={actor.name}
               width={300}
               height={450}
-          />
+            />
           )}
         </div>
 
         <div className="col-span-4">
           <h2 className="text-xl font-carter text-white pb-4">Biography</h2>
           <p className="w-[75ch]">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-            Doloremque assumenda exercitationem id, nemo ab quidem ratione 
-            voluptatum vero facere, debitis accusantium, dolor officia 
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Doloremque assumenda exercitationem id, nemo ab quidem ratione
+            voluptatum vero facere, debitis accusantium, dolor officia
             minima eius? Numquam at dolorem fuga voluptate!
           </p>
         </div>

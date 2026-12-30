@@ -1,8 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
 
 interface PictureProps {
   src: string,
@@ -29,21 +29,22 @@ function Picture({ src, alt, caption = null, allowPopup = true, width = 1333, he
           transition={{
             type: "spring",
             stiffness: 200,
+            damping: 25,
           }}
-          onClick={allowPopup ? () => setIsOpen(true) : () => {}}
+          onClick={allowPopup ? () => setIsOpen(true) : () => { }}
         >
           <Image
             src={src}
             alt={alt}
             width={width}
             height={height}
-            className={`${style} object-cover rounded-md opacity-80 -z-10 hover:opacity-100 hover:z-10`}
+            className={`${style} w-full object-cover rounded-md opacity-80 -z-10 hover:opacity-100 hover:z-10`}
             loading="eager"
           />
         </motion.div>
 
         {caption && (
-          <p className="bg-linear-to-t from-card-500 to-card-500/0 absolute bottom-0 w-full p-4 text-2xl text-center font-bold pointer-events-none">{caption}</p>
+          <p className="bg-[#050a0f72] absolute bottom-0 w-full p-2 text-xl text-center font-kumbh font-bold pointer-events-none">{caption}</p>
         )}
 
         <AnimatePresence>

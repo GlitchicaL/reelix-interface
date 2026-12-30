@@ -3,7 +3,8 @@ import { getFullIndex } from "../utils";
 export type AssetType = "cover" | "thumbnail" | "backdrop";
 
 export const BASE_API_PATH = "api";
-export const BASE_CDN_PATH = "cdn/vaults";
+export const BASE_CDN_PATH = "cdn";
+export const BASE_VAULT_PATH = "cdn/vaults";
 
 /**
  * Trim the URL for pattern matching (ex. /collection/1 -> /collection/)
@@ -40,7 +41,7 @@ export function buildVaultUrl(
   serverPort: number,
   vaultSlug: string,
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultSlug}/cover.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultSlug}/cover.jpg`);
 }
 
 export function buildCollectionUrl(
@@ -49,7 +50,7 @@ export function buildCollectionUrl(
   vaultName: string,
   collectionName: string,
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/collections/${collectionName}/cover.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/collections/${collectionName}/cover.jpg`);
 }
 
 export function buildGalleryUrl(
@@ -60,16 +61,16 @@ export function buildGalleryUrl(
   index: number,
 ): string {
   const fullIndex = getFullIndex(index);
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/pictures/${gallerySlug}/${fullIndex}.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/pictures/${gallerySlug}/${fullIndex}.jpg`);
 }
 
 export function buildActorUrl(
   serverUrl: string,
   serverPort: number,
   vaultName: string,
-  actorSlug: string
+  actorSlug: string,
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/pictures/actors/${actorSlug}.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/pictures/actors/${actorSlug}.jpg`);
 }
 
 export function buildBackdropUrl(
@@ -79,7 +80,7 @@ export function buildBackdropUrl(
   collectionName: string,
   videoSlug: string
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/backdrop.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/backdrop.jpg`);
 }
 
 export function buildThumbnailUrl(
@@ -89,7 +90,7 @@ export function buildThumbnailUrl(
   collectionName: string,
   videoSlug: string
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/thumbnail.jpg`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/thumbnail.jpg`);
 }
 
 export function buildVideoUrl(
@@ -99,5 +100,5 @@ export function buildVideoUrl(
   collectionName: string,
   videoSlug: string
 ): string {
-  return buildCdnPath(serverUrl, serverPort, `${BASE_CDN_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/${videoSlug}.mp4`);
+  return buildCdnPath(serverUrl, serverPort, `${BASE_VAULT_PATH}/${vaultName}/collections/${collectionName}/${videoSlug}/${videoSlug}.mp4`);
 }

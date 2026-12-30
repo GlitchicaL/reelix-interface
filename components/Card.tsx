@@ -13,28 +13,62 @@ interface CardProps {
   style?: string,
 }
 
-function Card({ href, src, alt, title, width = 1920, height = 1080, font = "text-2xl", style = "h-60" }: CardProps) {
+function Card({
+  href,
+  src,
+  alt,
+  title,
+  width = 1920,
+  height = 1080,
+  font = "text-xl",
+  style = "h-60",
+}: CardProps) {
   return (
     <motion.div
-      className="rounded-lg transition-shadow"
-      whileHover={{ scale: 1.05, zIndex: 100 }}
-      whileTap={{ scale: 1 }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-      }}
+      className="group"
+      initial="rest"
+      whileHover="hover"
     >
-      <Link href={href}>
-        <div className="relative overflow-hidden">
-          <Image
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            className={`${style} w-full object-cover rounded-md opacity-60 hover:opacity-100`}
-          />
-          <p className={`${font} bg-linear-to-t from-card-500 to-card-500/0 absolute bottom-0 w-full p-2 text-center font-bold pointer-events-none`}>{title}</p>
+      <Link href={href} className="block">
+        <div className="overflow-hidden">
+          <motion.div
+            className="relative rounded-lg"
+            variants={{
+              rest: { scale: 1 },
+              hover: { scale: 1.01 },
+            }}
+            whileTap={{ scale: 1 }}
+            transition={{
+              type: "spring",
+              stiffness: 200,
+              damping: 25,
+            }}
+            style={{ zIndex: 0 }}
+          >
+            <Image
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              className={`${style} w-full object-cover rounded-md`}
+            />
+
+            <motion.div
+              className="absolute inset-0 bg-black rounded-md pointer-events-none"
+              variants={{
+                rest: { opacity: 0.4 },
+                hover: { opacity: 0.1 },
+              }}
+              transition={{ duration: 0.2 }}
+            />
+          </motion.div>
         </div>
+
+        <p
+          className={`${font} pt-3 font-kumbh`}
+        >
+          {title}
+        </p>
       </Link>
     </motion.div>
   );

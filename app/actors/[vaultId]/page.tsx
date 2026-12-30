@@ -28,7 +28,7 @@ export default function Page() {
     <main>
       <SubHeader title={`${vault && vault?.name} - Actors`} onBack={router.back} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {BASE_SERVER_URL && vault && actors && actors.map((actor: Actor) => (
           <Link href={`/actor/${actor.id}`} key={actor.slug}>
             <Picture
@@ -38,6 +38,7 @@ export default function Page() {
               allowPopup={false}
               width={300}
               height={450}
+              style="h-80"
             />
           </Link>
         ))}

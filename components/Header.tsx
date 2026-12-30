@@ -5,7 +5,7 @@ export function Header() {
   return (
     <header className="pt-8 pb-4 flex justify-between place-items-center">
       <div className="company">
-        <p className="text-3xl text-center font-carter">
+        <p className="text-3xl text-center font-kumbh font-bold">
           <a href="/">
             Reelix
           </a>

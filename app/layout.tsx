@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Carter_One, Kumbh_Sans } from "next/font/google";
+import { Kumbh_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
-const carterOne = Carter_One({
-  variable: "--font-carter-one",
-  weight: "400",
-});
-
 const kumbh_sans = Kumbh_Sans({
   variable: "--font-kumbh-sans",
   subsets: ["latin"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${carterOne.variable} ${kumbh_sans.variable} antialiased overflow-x-hidden`}
+        className={`${kumbh_sans.variable} ${manrope.variable} antialiased overflow-x-hidden`}
       >
         <div className="container max-w-screen-xl mx-auto px-4">
           <Header />

@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-
 import { useCookie, useFetch } from "@/hooks";
 
 import SubHeader from "@/components/SubHeader";
+import Card from "@/components/Card";
 
 import { Vault } from "@/lib/types";
 import { CDN_PORT, REELIX_COOKIE_BASE_SERVER_URL } from "@/lib/constants";
@@ -23,24 +21,14 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-4">
 
           {vaults && BASE_SERVER_URL && vaults.map((vault: Vault) => (
-            <div
+            <Card
               key={vault.id}
-              className="bg-card-500 rounded-lg shadow-md cursor-pointer hover:shadow-xl transition-shadow justify-items-center"
-            >
-              <Link href={`/collections/${vault.id}`}>
-                <div className="relative">
-                  <Image
-                    src={buildVaultUrl(BASE_SERVER_URL, CDN_PORT, vault.slug)}
-                    alt={vault.name}
-                    width={1333}
-                    height={2000}
-                    className="w-full h-102 object-cover rounded-md"
-                  />
-                  <div className="absolute inset-0 bg-black opacity-60 hover:opacity-30 rounded-md"></div>
-                  <p className="absolute inset-0 top-[50%] text-white text-center font-kumbh text-3xl font-bold pointer-events-none">{vault.name}</p>
-                </div>
-              </Link>
-            </div>
+              href={`/collections/${vault.id}`}
+              src={buildVaultUrl(BASE_SERVER_URL, CDN_PORT, vault.slug)}
+              alt={vault.name}
+              title={vault.name}
+              style={"h-102"}
+            />
           ))}
         </div>
       </div>
